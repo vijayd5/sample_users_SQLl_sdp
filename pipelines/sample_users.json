@@ -1,0 +1,12 @@
+{
+  "name": "sample_users",
+  "pipeline_id_source": "0c1029d1-1a34-4010-a89e-2aa1c41b0cb6",
+  "note": "Re-create via Pipelines > Create pipeline. Update the library glob to your cloned sample_users/transformations path. Source data = Databricks samples.wanderbricks (no seed data needed).",
+  "catalog": "workspace",
+  "schema": "default",
+  "serverless": true,
+  "photon": true,
+  "continuous": false,
+  "channel": "CURRENT",
+  "libraries": [{"glob": {"include": "/Workspace/Users/vijaykumar.oracle@gmail.com/sample_users/transformations/**"}}]
+}

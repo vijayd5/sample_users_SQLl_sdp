@@ -1,0 +1,15 @@
+object_type,layer,name,identifier,notes
+PIPELINE,,sample_users,pipeline 0c1029d1-1a34-4010-a89e-2aa1c41b0cb6,SDP serverless + Photon - catalog workspace schema default - manual trigger - 4 completed updates (latest 63707271)
+PIPELINE_EXPORT,,sample_users.json,pipelines/sample_users.json,Pipeline settings export for re-creation
+MATERIALIZED_VIEW,default,sample_users_nov_25_2102,workspace.default.sample_users_nov_25_2102,72247 rows - bookings x users x properties join from samples.wanderbricks
+MATERIALIZED_VIEW,default,sample_aggregation_nov_25_2102,workspace.default.sample_aggregation_nov_25_2102,2 rows - per user_type counts + valid-email counts via utils.is_valid_email
+SOURCE_TABLE,external,bookings,samples.wanderbricks.bookings,Databricks sample dataset (external - not in this repo)
+SOURCE_TABLE,external,users,samples.wanderbricks.users,Databricks sample dataset (external - not in this repo)
+SOURCE_TABLE,external,properties,samples.wanderbricks.properties,Databricks sample dataset (external - not in this repo)
+PIPELINE_FILE,default,sample_users_nov_25_2102.py,transformations/sample_users_nov_25_2102.py,DP table def - 3-way join SQL
+PIPELINE_FILE,default,sample_aggregation_nov_25_2102.py,transformations/sample_aggregation_nov_25_2102.py,DP table def - aggregation + valid_email from utils
+UTILITY,,utils.py,utilities/utils.py,is_valid_email helper used by aggregation MV
+NOTEBOOK,explorations,sample_exploration,explorations/sample_exploration.py,Ad-hoc exploration notebook
+DOC,,README.md,README.md,Default SDP project README (New Pipeline 2026-11-25 21:02)
+JOB,,none,n/a,No job - pipeline triggered manually
+SEED_DATA,,none,n/a,Source = Databricks samples.wanderbricks datasets (no local seed files)
